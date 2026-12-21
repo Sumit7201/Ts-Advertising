@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html,
+  body {
+    background-color: #ffffff;
+    color: #171527;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+}
+
+.btn-purple-pill {
+  background: linear-gradient(95deg, #5624c8 0%, #7023d6 100%);
+  color: #ffffff;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 16px rgba(86, 36, 200, 0.22);
+}
+
+.btn-purple-pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 22px rgba(86, 36, 200, 0.3);
+}
+
+.cta-purple-banner {
+  background: linear-gradient(90deg, #5624c8 0%, #6d23dc 52%, #7625e6 100%);
+}
+
+.section-eyebrow {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #100d26;
+}
