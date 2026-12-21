@@ -15,6 +15,8 @@ import {
   BarChart3,
 } from 'lucide-react';
 import SectionEyebrow from '../components/SectionEyebrow';
+import PageMeta from '../components/PageMeta';
+import Reveal from '../components/Reveal';
 import { HOME_SERVICES, HOME_SELECTED_WORK } from '../data/siteData';
 
 function ChessKnightIcon({ className = '' }) {
@@ -38,6 +40,11 @@ const homeIconMap = {
 export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject }) {
   return (
     <div className="bg-white">
+      <PageMeta
+        title="TS-ADVERTISING — Creative Advertising Agency"
+        description="We build brands through creative advertising, strategy, design, and digital marketing that turn ideas into real business growth."
+        path="/"
+      />
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-white pb-10 pt-6 lg:pb-12 lg:pt-8">
         <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-[5%]">
@@ -66,7 +73,7 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
                   className="btn-purple-pill inline-flex h-[44px] items-center gap-2.5 rounded-full px-6 text-[13.5px] font-semibold"
                 >
                   <span>Start Your Project</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="btn-arrow h-3.5 w-3.5" />
                 </button>
 
                 <button
@@ -86,8 +93,13 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
             <div className="relative flex items-center justify-end gap-4 sm:gap-7">
               <div className="w-full max-w-[600px]">
                 <img
-                  src="/assets/home-ts-hero.png"
+                  src="/assets/home-ts-hero.webp"
                   alt="Modern commercial advertising agency building inside TS logo mask"
+                  width={466}
+                  height={292}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
                   className="h-auto w-full object-contain"
                 />
               </div>
@@ -159,12 +171,16 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
 
       {/* 3. ABOUT US SECTION */}
       <section className="bg-white py-10 lg:py-12">
-        <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-[5%]">
+        <Reveal className="mx-auto max-w-container px-5 sm:px-8 lg:px-[5%]">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[44%_56%] lg:gap-12">
             <div>
               <img
-                src="/assets/home-about-office.png"
+                src="/assets/home-about-office.webp"
                 alt="Modern TS-Advertising conference room interior with purple brand mark"
+                width={411}
+                height={219}
+                loading="lazy"
+                decoding="async"
                 className="h-auto w-full object-contain"
               />
             </div>
@@ -214,7 +230,7 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* 4. OUR SERVICES SECTION */}
@@ -277,10 +293,10 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
                 </p>
                 <Link
                   to="/portfolio"
-                  className="mt-5 inline-flex h-[40px] items-center gap-2 rounded-full border border-[#B5A8DF] bg-white px-5 text-[12.5px] font-semibold text-brand-heading transition-colors hover:border-brand-primary hover:text-brand-primary"
+                  className="group mt-5 inline-flex h-[40px] items-center gap-2 rounded-full border border-[#B5A8DF] bg-white px-5 text-[12.5px] font-semibold text-brand-heading transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary hover:text-brand-primary"
                 >
                   <span>View All Projects</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="btn-arrow h-3.5 w-3.5" />
                 </Link>
               </div>
 
@@ -293,7 +309,11 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
                   <img
                     src={HOME_SELECTED_WORK.rivermere.image}
                     alt="Rivermere Residences billboard"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    width={301}
+                    height={226}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </button>
 
@@ -306,7 +326,11 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
                     <img
                       src={HOME_SELECTED_WORK.dailyBean.image}
                       alt="The Daily Bean coffee packaging"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      width={235}
+                      height={121}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   </button>
                   <div className="grid grid-cols-[1fr_1.22fr] gap-3">
@@ -318,7 +342,11 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
                       <img
                         src={HOME_SELECTED_WORK.tote.image}
                         alt="TS-Advertising tote bag"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        width={125}
+                        height={96}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     </button>
                     <button
@@ -329,7 +357,11 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
                       <img
                         src={HOME_SELECTED_WORK.healthcare.image}
                         alt="HealthCare+ outdoor billboard"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        width={162}
+                        height={96}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     </button>
                   </div>
@@ -343,7 +375,11 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
                   <img
                     src={HOME_SELECTED_WORK.vella.image}
                     alt="Vella fashion mobile website"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    width={184}
+                    height={226}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </button>
               </div>
@@ -399,6 +435,10 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
               <img
                 src="/assets/home-cta-building.webp"
                 alt="TS-Advertising illuminated office building"
+                width={255}
+                height={123}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
                 style={{ clipPath: 'polygon(0 0, 100% 0, 82% 100%, 0 100%)' }}
               />
@@ -423,7 +463,7 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
                 className="btn-purple-pill mt-4 inline-flex h-[42px] items-center gap-2 rounded-full px-6 text-[13px] font-semibold"
               >
                 <span>Get a Free Consultation</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="btn-arrow h-3.5 w-3.5" />
               </button>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import SectionEyebrow from '../components/SectionEyebrow';
+import PageMeta from '../components/PageMeta';
 import { PORTFOLIO_FILTERS, PORTFOLIO_PROJECTS } from '../data/siteData';
 
 export default function PortfolioPage({ onOpenProject, onOpenQuote }) {
@@ -21,6 +22,11 @@ export default function PortfolioPage({ onOpenProject, onOpenQuote }) {
 
   return (
     <div className="bg-white">
+      <PageMeta
+        title="Portfolio — TS-ADVERTISING"
+        description="Explore curated branding, marketing, design, web development, and social media projects delivered by TS-Advertising."
+        path="/portfolio"
+      />
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-white pb-6 pt-6 lg:pb-8 lg:pt-6">
         <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-[5%]">
@@ -46,14 +52,19 @@ export default function PortfolioPage({ onOpenProject, onOpenQuote }) {
                 className="btn-purple-pill mt-6 inline-flex h-[42px] items-center gap-2 rounded-full px-6 text-[13.5px] font-semibold"
               >
                 <span>View Case Studies</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="btn-arrow h-3.5 w-3.5" />
               </button>
             </div>
 
             <div className="relative lg:-mr-[5.5%]">
               <img
-                src="/assets/portfolio-hero-merch.png"
+                src="/assets/portfolio-hero-merch.webp"
                 alt="TS-Advertising purple branded shopping bag, packaging box, business card and coffee cup"
+                width={669}
+                height={283}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
                 className="h-auto w-full object-contain"
               />
             </div>
@@ -133,10 +144,10 @@ export default function PortfolioPage({ onOpenProject, onOpenQuote }) {
             <button
               type="button"
               onClick={onOpenQuote}
-              className="inline-flex h-[44px] flex-shrink-0 items-center gap-2 rounded-full bg-white px-7 text-[13.5px] font-bold text-brand-heading shadow-md transition-transform hover:-translate-y-0.5"
+              className="group inline-flex h-[44px] flex-shrink-0 items-center gap-2 rounded-full bg-white px-7 text-[13.5px] font-bold text-brand-heading shadow-md transition-transform duration-200 hover:-translate-y-0.5"
             >
               <span>Start a Project</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="btn-arrow h-3.5 w-3.5" />
             </button>
           </div>
         </div>
@@ -150,15 +161,19 @@ function ProjectCard({ project, aspect, compact = false, onOpen }) {
     <button
       type="button"
       onClick={onOpen}
-      className={`group relative ${aspect} w-full overflow-hidden rounded-[20px] text-left focus:outline-none`}
+      className={`animate-panel group relative ${aspect} w-full overflow-hidden rounded-[20px] text-left focus:outline-none`}
     >
       <img
         src={project.image}
         alt={project.title}
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        width={compact ? 298 : 472}
+        height={compact ? 215 : 250}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
       />
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-95"
         style={{
           background:
             'linear-gradient(to top, rgba(14, 10, 34, 0.9) 0%, rgba(14, 10, 34, 0.45) 45%, rgba(14, 10, 34, 0) 75%)',

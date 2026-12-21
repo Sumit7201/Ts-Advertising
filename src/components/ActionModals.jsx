@@ -27,11 +27,11 @@ export function QuoteModal({ open, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#100D26]/55 p-4 backdrop-blur-sm"
+      className="animate-modal-bg fixed inset-0 z-[100] flex items-center justify-center bg-[#100D26]/55 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-[490px] rounded-3xl border border-brand-border bg-white p-6 shadow-2xl sm:p-8"
+        className="animate-modal-card relative w-full max-w-[490px] rounded-3xl border border-brand-border bg-white p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -149,11 +149,11 @@ export function CallModal({ open, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#100D26]/55 p-4 backdrop-blur-sm"
+      className="animate-modal-bg fixed inset-0 z-[100] flex items-center justify-center bg-[#100D26]/55 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-[410px] rounded-3xl border border-brand-border bg-white p-6 shadow-2xl sm:p-8"
+        className="animate-modal-card relative w-full max-w-[410px] rounded-3xl border border-brand-border bg-white p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -242,11 +242,11 @@ export function ShowreelModal({ open, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#100D26]/70 p-4 backdrop-blur-sm"
+      className="animate-modal-bg fixed inset-0 z-[100] flex items-center justify-center bg-[#100D26]/70 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-[760px] overflow-hidden rounded-3xl bg-[#100D26] shadow-2xl"
+        className="animate-modal-card relative w-full max-w-[760px] overflow-hidden rounded-3xl bg-[#100D26] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -291,11 +291,11 @@ export function ProjectModal({ project, onClose, onRequestQuote }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#100D26]/60 p-4 backdrop-blur-sm"
+      className="animate-modal-bg fixed inset-0 z-[100] flex items-center justify-center bg-[#100D26]/60 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-[660px] overflow-hidden rounded-3xl border border-brand-border bg-white shadow-2xl"
+        className="animate-modal-card relative w-full max-w-[660px] overflow-hidden rounded-3xl border border-brand-border bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button

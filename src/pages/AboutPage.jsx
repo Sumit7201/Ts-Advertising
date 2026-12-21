@@ -1,6 +1,8 @@
 import React from 'react';
 import { ArrowRight, Target, Eye, Lightbulb, Handshake, Users, BarChart3, Check } from 'lucide-react';
 import SectionEyebrow from '../components/SectionEyebrow';
+import PageMeta from '../components/PageMeta';
+import Reveal from '../components/Reveal';
 
 export default function AboutPage({ onOpenQuote }) {
   const scrollToStory = () => {
@@ -10,6 +12,11 @@ export default function AboutPage({ onOpenQuote }) {
 
   return (
     <div className="bg-white">
+      <PageMeta
+        title="About Us — TS-ADVERTISING"
+        description="Learn about TS-Advertising, our story, mission, vision, values, and the creative team helping brands grow with purpose."
+        path="/about"
+      />
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-white pb-8 pt-6 lg:pb-10 lg:pt-8">
         <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-[5%]">
@@ -31,14 +38,19 @@ export default function AboutPage({ onOpenQuote }) {
                 className="btn-purple-pill mt-7 inline-flex h-[42px] items-center gap-2 rounded-full px-7 text-[13.5px] font-semibold"
               >
                 <span>Our Story</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="btn-arrow h-3.5 w-3.5" />
               </button>
             </div>
 
             <div className="relative lg:-mr-[5.5%]">
               <img
-                src="/assets/about-hero-desk.png"
+                src="/assets/about-hero-desk.webp"
                 alt="Creative agency workspace with TS tablet, coffee mug, and Branding Marketing Strategy books"
+                width={689}
+                height={266}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
                 className="h-auto w-full object-cover"
               />
             </div>
@@ -48,12 +60,16 @@ export default function AboutPage({ onOpenQuote }) {
 
       {/* 2. OUR STORY SECTION */}
       <section id="our-story" className="bg-white py-6 lg:py-8">
-        <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-[5%]">
+        <Reveal className="mx-auto max-w-container px-5 sm:px-8 lg:px-[5%]">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[48%_52%] lg:gap-12">
             <div className="overflow-hidden rounded-[20px]">
               <img
                 src="/assets/about-story-sketch.webp"
                 alt="Sketchbook with pencil drawing of TS logo, camera, pen, and purple swatches"
+                width={443}
+                height={205}
+                loading="lazy"
+                decoding="async"
                 className="h-auto w-full object-cover"
               />
             </div>
@@ -73,7 +89,7 @@ export default function AboutPage({ onOpenQuote }) {
               </p>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* 3. MISSION AND VISION BANNER */}
@@ -138,6 +154,10 @@ export default function AboutPage({ onOpenQuote }) {
               <img
                 src="/assets/about-moodboard.webp"
                 alt="Creative brand moodboard with TS logo and color swatches"
+                width={407}
+                height={165}
+                loading="lazy"
+                decoding="async"
                 className="h-auto w-full object-cover"
               />
             </div>
@@ -187,6 +207,10 @@ export default function AboutPage({ onOpenQuote }) {
               <img
                 src="/assets/about-team.webp"
                 alt="Creative professionals collaborating in modern TS-Advertising studio"
+                width={620}
+                height={154}
+                loading="lazy"
+                decoding="async"
                 className="h-auto w-full object-cover"
               />
             </div>
@@ -200,8 +224,12 @@ export default function AboutPage({ onOpenQuote }) {
           <div className="cta-purple-banner flex flex-col items-center justify-between gap-5 rounded-[18px] px-7 py-5 text-white sm:flex-row lg:px-10">
             <div className="flex items-center gap-6">
               <img
-                src="/assets/ts-logo-mark-white.png"
+                src="/assets/ts-logo-mark-white.webp"
                 alt="TS-Advertising white logo"
+                width={430}
+                height={316}
+                loading="lazy"
+                decoding="async"
                 className="h-11 w-auto flex-shrink-0 object-contain"
               />
               <span className="hidden sm:block h-11 w-[1px] bg-white/45" aria-hidden="true" />
@@ -213,10 +241,10 @@ export default function AboutPage({ onOpenQuote }) {
             <button
               type="button"
               onClick={onOpenQuote}
-              className="inline-flex h-[44px] flex-shrink-0 items-center gap-2 rounded-full bg-white px-7 text-[13.5px] font-bold text-brand-heading shadow-md transition-transform hover:-translate-y-0.5"
+              className="group inline-flex h-[44px] flex-shrink-0 items-center gap-2 rounded-full bg-white px-7 text-[13.5px] font-bold text-brand-heading shadow-md transition-transform duration-200 hover:-translate-y-0.5"
             >
               <span>Get in Touch</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="btn-arrow h-3.5 w-3.5" />
             </button>
           </div>
         </div>

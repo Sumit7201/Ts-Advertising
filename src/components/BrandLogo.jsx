@@ -7,8 +7,11 @@ export default function BrandLogo({ variant = 'default', white = false, classNam
   const content = (
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       <img
-        src={white ? '/assets/ts-logo-mark-white.png' : '/assets/ts-logo-mark.png'}
+        src={white ? '/assets/ts-logo-mark-white.webp' : '/assets/ts-logo-mark.webp'}
         alt="TS-Advertising logo mark"
+        width={430}
+        height={316}
+        decoding="async"
         className={`${isCompact ? 'h-7' : 'h-8'} w-auto object-contain flex-shrink-0`}
       />
       <span

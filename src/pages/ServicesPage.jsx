@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ArrowRight,
   Search,
@@ -13,13 +13,29 @@ import {
   X,
 } from 'lucide-react';
 import SectionEyebrow from '../components/SectionEyebrow';
+import PageMeta from '../components/PageMeta';
+import Reveal from '../components/Reveal';
 import { CORE_SERVICES } from '../data/siteData';
 
 export default function ServicesPage({ onOpenQuote }) {
   const [activeService, setActiveService] = useState(null);
 
+  useEffect(() => {
+    if (!activeService) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setActiveService(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [activeService]);
+
   return (
     <div className="bg-white">
+      <PageMeta
+        title="Services — TS-ADVERTISING"
+        description="Explore our core services: Digital Marketing, Branding & Identity, Creative Design, Website Development, Social Media Management, and Campaign Management."
+        path="/services"
+      />
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-white pb-6 pt-6 lg:pb-8 lg:pt-6">
         <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-[5%]">
@@ -45,14 +61,19 @@ export default function ServicesPage({ onOpenQuote }) {
                 className="btn-purple-pill mt-6 inline-flex h-[44px] items-center gap-2 rounded-full px-7 text-[13.5px] font-semibold"
               >
                 <span>Discuss Your Project</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="btn-arrow h-3.5 w-3.5" />
               </button>
             </div>
 
             <div className="relative lg:-mr-[5.5%]">
               <img
-                src="/assets/services-hero-3d.png"
+                src="/assets/services-hero-3d.webp"
                 alt="3D composition with Greek bust, purple TS sculpture, archery target, lightbulb, and plant"
+                width={654}
+                height={281}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
                 className="h-auto w-full object-contain"
               />
             </div>
@@ -71,39 +92,44 @@ export default function ServicesPage({ onOpenQuote }) {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {CORE_SERVICES.map((svc) => (
-              <div
-                key={svc.id}
-                id={svc.id}
-                onClick={() => setActiveService(svc)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') setActiveService(svc);
-                }}
-                className="group relative flex min-h-[195px] cursor-pointer flex-col justify-between overflow-hidden rounded-[20px] border border-brand-border bg-[#F8F7FC] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-brand-primary/40 hover:shadow-[0_12px_32px_rgba(86,36,200,0.09)]"
-              >
-                <div className="relative z-10 max-w-[54%]">
-                  <h3 className="whitespace-pre-line font-serif text-[21px] font-bold leading-[1.12] text-brand-heading">
-                    {svc.title}
-                  </h3>
-                  <p className="mt-2 text-[12.5px] leading-[1.45] text-brand-muted">
-                    {svc.description}
-                  </p>
-                </div>
+            {CORE_SERVICES.map((svc, idx) => (
+              <Reveal key={svc.id} delay={idx * 45}>
+                <div
+                  id={svc.id}
+                  onClick={() => setActiveService(svc)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') setActiveService(svc);
+                  }}
+                  className="group relative flex min-h-[195px] h-full cursor-pointer flex-col justify-between overflow-hidden rounded-[20px] border border-brand-border bg-[#F8F7FC] p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand-primary/40 hover:shadow-[0_12px_32px_rgba(86,36,200,0.09)]"
+                >
+                  <div className="relative z-10 max-w-[54%]">
+                    <h3 className="whitespace-pre-line font-serif text-[21px] font-bold leading-[1.12] text-brand-heading">
+                      {svc.title}
+                    </h3>
+                    <p className="mt-2 text-[12.5px] leading-[1.45] text-brand-muted">
+                      {svc.description}
+                    </p>
+                  </div>
 
-                <div className="relative z-10 mt-4">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-brand-primary/65 bg-white text-brand-primary transition-colors group-hover:bg-brand-primary group-hover:text-white">
-                    <ArrowRight className="h-4 w-4" />
-                  </span>
-                </div>
+                  <div className="relative z-10 mt-4">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-brand-primary/65 bg-white text-brand-primary transition-colors duration-200 group-hover:bg-brand-primary group-hover:text-white">
+                      <ArrowRight className="btn-arrow h-4 w-4" />
+                    </span>
+                  </div>
 
-                <img
-                  src={svc.image}
-                  alt={svc.title.replace('\n', ' ')}
-                  className="pointer-events-none absolute bottom-1 right-2 h-[84%] w-auto max-w-[50%] object-contain object-right-bottom transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
+                  <img
+                    src={svc.image}
+                    alt={svc.title.replace('\n', ' ')}
+                    width={140}
+                    height={160}
+                    loading="lazy"
+                    decoding="async"
+                    className="pointer-events-none absolute bottom-1 right-2 h-[84%] w-auto max-w-[50%] object-contain object-right-bottom transition-transform duration-300 ease-out group-hover:scale-105"
+                  />
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -185,8 +211,12 @@ export default function ServicesPage({ onOpenQuote }) {
           <div className="cta-purple-banner flex flex-col items-center justify-between gap-5 rounded-[18px] px-7 py-5 text-white sm:flex-row lg:px-10">
             <div className="flex items-center gap-6">
               <img
-                src="/assets/ts-logo-mark-white.png"
+                src="/assets/ts-logo-mark-white.webp"
                 alt="TS-Advertising white mark"
+                width={430}
+                height={316}
+                loading="lazy"
+                decoding="async"
                 className="h-11 w-auto flex-shrink-0 object-contain"
               />
               <span className="hidden sm:block h-11 w-[1px] bg-white/45" aria-hidden="true" />
@@ -200,10 +230,10 @@ export default function ServicesPage({ onOpenQuote }) {
             <button
               type="button"
               onClick={onOpenQuote}
-              className="inline-flex h-[44px] flex-shrink-0 items-center gap-2 rounded-full bg-white px-7 text-[13.5px] font-bold text-brand-heading shadow-md transition-transform hover:-translate-y-0.5"
+              className="group inline-flex h-[44px] flex-shrink-0 items-center gap-2 rounded-full bg-white px-7 text-[13.5px] font-bold text-brand-heading shadow-md transition-transform duration-200 hover:-translate-y-0.5"
             >
               <span>Get a Free Consultation</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="btn-arrow h-3.5 w-3.5" />
             </button>
           </div>
         </div>
@@ -212,11 +242,11 @@ export default function ServicesPage({ onOpenQuote }) {
       {/* Service Details Popup */}
       {activeService && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#100D26]/55 p-4 backdrop-blur-sm"
+          className="animate-modal-bg fixed inset-0 z-[100] flex items-center justify-center bg-[#100D26]/55 p-4 backdrop-blur-sm"
           onClick={() => setActiveService(null)}
         >
           <div
-            className="relative w-full max-w-[520px] rounded-3xl border border-brand-border bg-white p-7 shadow-2xl"
+            className="animate-modal-card relative w-full max-w-[520px] rounded-3xl border border-brand-border bg-white p-7 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button

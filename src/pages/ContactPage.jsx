@@ -1,13 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { User, Mail, MessageCircle, Phone, MapPin, ArrowRight, Lock, CheckCircle2, Plus, Minus, Maximize2 } from 'lucide-react';
 import SectionEyebrow from '../components/SectionEyebrow';
+import PageMeta from '../components/PageMeta';
 import { CONTACT_INFO } from '../data/siteData';
 
 export default function ContactPage({ onOpenQuote }) {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', message: '', website: '' });
   const [error, setError] = useState('');
   const [status, setStatus] = useState('idle');
   const [mapZoom, setMapZoom] = useState(1);
+  const lastSubmitRef = useRef(0);
 
   const scrollToForm = () => {
     const el = document.getElementById('contact-form-section');
@@ -16,7 +18,21 @@ export default function ContactPage({ onOpenQuote }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (status === 'submitting') return;
     setError('');
+
+    // Silent honeypot protection against automated bots
+    if (form.website.trim()) {
+      setStatus('success');
+      return;
+    }
+
+    // Client-side rate limit (10s cooldown between submissions)
+    const now = Date.now();
+    if (now - lastSubmitRef.current < 10000) {
+      setError('Please wait a few seconds before sending another message.');
+      return;
+    }
 
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       setError('Please fill in Full Name, Email Address, and Your Message.');
@@ -29,15 +45,21 @@ export default function ContactPage({ onOpenQuote }) {
       return;
     }
 
+    lastSubmitRef.current = now;
     setStatus('submitting');
     setTimeout(() => {
       setStatus('success');
-      setForm({ name: '', email: '', message: '' });
-    }, 650);
+      setForm({ name: '', email: '', message: '', website: '' });
+    }, 550);
   };
 
   return (
     <div className="bg-white">
+      <PageMeta
+        title="Contact Us — TS-ADVERTISING"
+        description="Get in touch with TS-Advertising at SVIT Road, Balaghat, Madhya Pradesh. Call +91 98765 43210 or email info@ts-advertising.in."
+        path="/contact"
+      />
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-white pb-6 pt-6 lg:pb-8 lg:pt-8">
         <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-[5%]">
@@ -62,14 +84,19 @@ export default function ContactPage({ onOpenQuote }) {
                 className="btn-purple-pill mt-6 inline-flex h-[44px] items-center gap-2.5 rounded-xl px-7 text-[14px] font-semibold"
               >
                 <span>Start a Project</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="btn-arrow h-4 w-4" />
               </button>
             </div>
 
             <div className="flex justify-center lg:justify-end">
               <img
-                src="/assets/contact-hero-illustration.png"
+                src="/assets/contact-hero-illustration.webp"
                 alt="Customer support representative working on TS-Advertising laptop"
+                width={610}
+                height={298}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
                 className="h-auto w-full max-w-[580px] object-contain"
               />
             </div>
@@ -111,6 +138,17 @@ export default function ContactPage({ onOpenQuote }) {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
+                  {/* Hidden honeypot field */}
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.website}
+                    onChange={(e) => setForm({ ...form, website: e.target.value })}
+                    className="hidden"
+                    aria-hidden="true"
+                  />
                   <div>
                     <label className="mb-1.5 block text-[13px] font-bold text-brand-heading">
                       Full Name <span className="text-brand-primary">*</span>
@@ -239,7 +277,11 @@ export default function ContactPage({ onOpenQuote }) {
                   <img
                     src="/assets/contact-map.webp"
                     alt="Map showing SVIT Road, Balaghat, Madhya Pradesh"
-                    className="h-full w-full object-cover transition-transform duration-300"
+                    width={474}
+                    height={209}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-300 ease-out"
                     style={{ transform: `scale(${mapZoom})` }}
                   />
                   {/* Interactive Map Overlay Controls */}
@@ -283,8 +325,12 @@ export default function ContactPage({ onOpenQuote }) {
           <div className="cta-purple-banner flex flex-col items-center justify-between gap-5 rounded-[18px] px-7 py-5 text-white sm:flex-row lg:px-10">
             <div className="flex items-center gap-6">
               <img
-                src="/assets/ts-logo-mark-white.png"
+                src="/assets/ts-logo-mark-white.webp"
                 alt="TS-Advertising white mark"
+                width={430}
+                height={316}
+                loading="lazy"
+                decoding="async"
                 className="h-11 w-auto flex-shrink-0 object-contain"
               />
               <span className="hidden sm:block h-12 w-[1px] bg-white/45" aria-hidden="true" />
@@ -301,10 +347,10 @@ export default function ContactPage({ onOpenQuote }) {
             <button
               type="button"
               onClick={onOpenQuote}
-              className="inline-flex h-[44px] flex-shrink-0 items-center gap-2 rounded-xl bg-white px-6 text-[13.5px] font-bold text-brand-primary shadow-md transition-transform hover:-translate-y-0.5"
+              className="group inline-flex h-[44px] flex-shrink-0 items-center gap-2 rounded-xl bg-white px-6 text-[13.5px] font-bold text-brand-primary shadow-md transition-transform duration-200 hover:-translate-y-0.5"
             >
               <span>Start a Project</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="btn-arrow h-3.5 w-3.5" />
             </button>
           </div>
         </div>
