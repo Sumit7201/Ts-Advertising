@@ -91,7 +91,7 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
 
             {/* Right: Giant TS Cutout Building + Stacked Vertical Words */}
             <div className="relative flex items-center justify-end gap-4 sm:gap-7">
-              <div className="w-full max-w-[600px]">
+              <div className="w-full max-w-[500px]">
                 <img
                   src="/assets/home-ts-hero.webp"
                   alt="Modern commercial advertising agency building inside TS logo mask"
