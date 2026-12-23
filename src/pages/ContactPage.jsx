@@ -61,8 +61,8 @@ export default function ContactPage({ onOpenQuote }) {
         path="/contact"
       />
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-white pb-6 pt-6 lg:pb-8 lg:pt-8">
-        <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-[5%]">
+      <section className="relative flex min-h-[calc(100svh-74px)] items-center overflow-hidden bg-white pb-6 pt-6 lg:pb-8 lg:pt-8">
+        <div className="mx-auto w-full max-w-container px-5 sm:px-8 lg:px-[5%]">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[44%_56%]">
             <div>
               <SectionEyebrow text="CONTACT US" />
