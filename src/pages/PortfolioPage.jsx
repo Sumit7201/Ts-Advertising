@@ -28,8 +28,8 @@ export default function PortfolioPage({ onOpenProject, onOpenQuote }) {
         path="/portfolio"
       />
       {/* 1. HERO SECTION */}
-      <section className="relative flex min-h-[calc(100svh-74px)] items-center overflow-hidden bg-white pb-6 pt-6 lg:pb-8 lg:pt-6">
-        <div className="mx-auto w-full max-w-container px-5 sm:px-8 lg:px-[5%]">
+      <section className="relative overflow-hidden bg-white pb-6 pt-6 lg:pb-8 lg:pt-6">
+        <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-[5%]">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[36%_64%]">
             <div className="relative z-10 py-4 lg:py-8">
               <SectionEyebrow text="OUR PORTFOLIO" />

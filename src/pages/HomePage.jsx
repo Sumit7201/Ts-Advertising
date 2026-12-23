@@ -46,9 +46,9 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
         path="/"
       />
       {/* 1. HERO SECTION */}
-      <section className="relative flex min-h-[calc(100svh-74px)] items-center overflow-hidden bg-white pb-10 pt-6 lg:pb-12 lg:pt-8">
-        <div className="mx-auto w-full max-w-container px-5 sm:px-8 lg:px-[5%]">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[40%_60%] lg:gap-4">
+      <section className="relative overflow-hidden bg-white pb-10 pt-6 lg:pb-12 lg:pt-8">
+        <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-[5%]">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[44%_56%] lg:gap-4">
             {/* Left Copy */}
             <div>
               <SectionEyebrow text="CREATIVE ADVERTISING AGENCY" />
@@ -91,7 +91,7 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
 
             {/* Right: Giant TS Cutout Building + Stacked Vertical Words */}
             <div className="relative flex items-center justify-end gap-4 sm:gap-7">
-              <div className="w-full max-w-[680px] xl:max-w-[740px]">
+              <div className="w-full max-w-[600px]">
                 <img
                   src="/assets/home-ts-hero.webp"
                   alt="Modern commercial advertising agency building inside TS logo mask"
@@ -100,7 +100,7 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
                   fetchPriority="high"
                   loading="eager"
                   decoding="async"
-                  className="h-auto max-h-[calc(100svh-140px)] w-full object-contain"
+                  className="h-auto w-full object-contain"
                 />
               </div>
 
@@ -128,67 +128,42 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
             </div>
 
             <div className="grid w-full grid-cols-2 items-center gap-4 sm:grid-cols-3 lg:flex lg:w-auto lg:items-center lg:gap-0">
-              <a
-                href="https://ads.google.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 lg:px-6 text-[14.5px] font-bold text-brand-heading transition-colors hover:text-brand-primary"
-              >
+              <div className="flex items-center gap-2 lg:px-6 text-[14.5px] font-bold text-brand-heading">
                 <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
                   <path d="M5.6 19.5a2.4 2.4 0 0 1-2.1-3.6L9.7 5.1a2.4 2.4 0 1 1 4.2 2.4L7.7 18.3a2.4 2.4 0 0 1-2.1 1.2Zm12.8 0a2.4 2.4 0 0 1-2.1-1.2l-3.6-6.2a2.4 2.4 0 0 1 4.2-2.4l3.6 6.2a2.4 2.4 0 0 1-2.1 3.6Z" />
                 </svg>
                 <span>Google Ads</span>
-              </a>
+              </div>
 
-              <a
-                href="https://www.meta.com/business/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 lg:border-l lg:border-[#DFDBE9] lg:px-6 text-[14.5px] font-bold text-brand-heading transition-colors hover:text-brand-primary"
-              >
+              <div className="flex items-center gap-2 lg:border-l lg:border-[#DFDBE9] lg:px-6 text-[14.5px] font-bold text-brand-heading">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" className="h-5 w-5" aria-hidden="true">
                   <path d="M7.5 16.5c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5c2.2 0 3.7 1.8 4.5 3.6.8-1.8 2.3-3.6 4.5-3.6 2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5c-2.3 0-3.8-1.9-4.5-3.8-.7 1.9-2.2 3.8-4.5 3.8z" />
                 </svg>
                 <span>Meta</span>
-              </a>
+              </div>
 
-              <a
-                href="https://www.youtube.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 lg:border-l lg:border-[#DFDBE9] lg:px-6 text-[14.5px] font-bold text-brand-heading transition-colors hover:text-brand-primary"
-              >
-                <span className="inline-flex h-5 w-7 items-center justify-center rounded-[5px] bg-brand-heading text-white transition-colors group-hover:bg-brand-primary">
+              <div className="flex items-center gap-2 lg:border-l lg:border-[#DFDBE9] lg:px-6 text-[14.5px] font-bold text-brand-heading">
+                <span className="inline-flex h-5 w-7 items-center justify-center rounded-[5px] bg-brand-heading text-white">
                   <Play className="h-2.5 w-2.5 fill-white ml-0.5" />
                 </span>
                 <span className="tracking-tight">YouTube</span>
-              </a>
+              </div>
 
-              <a
-                href="https://www.instagram.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 lg:border-l lg:border-[#DFDBE9] lg:px-6 text-[14.5px] font-bold text-brand-heading transition-colors hover:text-brand-primary"
-              >
+              <div className="flex items-center gap-2 lg:border-l lg:border-[#DFDBE9] lg:px-6 text-[14.5px] font-bold text-brand-heading">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-[18px] w-[18px]" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
                   <circle cx="12" cy="12" r="4" />
                   <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
                 </svg>
                 <span>Instagram</span>
-              </a>
+              </div>
 
-              <a
-                href="https://www.linkedin.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-0.5 lg:border-l lg:border-[#DFDBE9] lg:pl-6 text-[15px] font-extrabold text-brand-heading transition-colors hover:text-brand-primary"
-              >
+              <div className="flex items-center gap-0.5 lg:border-l lg:border-[#DFDBE9] lg:pl-6 text-[15px] font-extrabold text-brand-heading">
                 <span>Linked</span>
-                <span className="inline-flex h-[18px] w-[18px] items-center justify-center rounded-[3px] bg-brand-heading text-[11px] font-bold text-white transition-colors group-hover:bg-brand-primary">
+                <span className="inline-flex h-[18px] w-[18px] items-center justify-center rounded-[3px] bg-brand-heading text-[11px] font-bold text-white">
                   in
                 </span>
-              </a>
+              </div>
             </div>
           </div>
         </div>
