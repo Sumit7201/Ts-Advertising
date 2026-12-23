@@ -48,7 +48,7 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
       {/* 1. HERO SECTION */}
       <section className="relative flex min-h-[calc(100svh-74px)] items-center overflow-hidden bg-white pb-10 pt-6 lg:pb-12 lg:pt-8">
         <div className="mx-auto w-full max-w-container px-5 sm:px-8 lg:px-[5%]">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[44%_56%] lg:gap-4">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[40%_60%] lg:gap-4">
             {/* Left Copy */}
             <div>
               <SectionEyebrow text="CREATIVE ADVERTISING AGENCY" />
@@ -91,7 +91,7 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
 
             {/* Right: Giant TS Cutout Building + Stacked Vertical Words */}
             <div className="relative flex items-center justify-end gap-4 sm:gap-7">
-              <div className="w-full max-w-[500px]">
+              <div className="w-full max-w-[680px] xl:max-w-[740px]">
                 <img
                   src="/assets/home-ts-hero.webp"
                   alt="Modern commercial advertising agency building inside TS logo mask"
@@ -100,7 +100,7 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
                   fetchPriority="high"
                   loading="eager"
                   decoding="async"
-                  className="h-auto w-full object-contain"
+                  className="h-auto max-h-[calc(100svh-140px)] w-full object-contain"
                 />
               </div>
 
