@@ -128,42 +128,67 @@ export default function HomePage({ onOpenQuote, onOpenShowreel, onOpenProject })
             </div>
 
             <div className="grid w-full grid-cols-2 items-center gap-4 sm:grid-cols-3 lg:flex lg:w-auto lg:items-center lg:gap-0">
-              <div className="flex items-center gap-2 lg:px-6 text-[14.5px] font-bold text-brand-heading">
+              <a
+                href="https://ads.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 lg:px-6 text-[14.5px] font-bold text-brand-heading transition-colors hover:text-brand-primary"
+              >
                 <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
                   <path d="M5.6 19.5a2.4 2.4 0 0 1-2.1-3.6L9.7 5.1a2.4 2.4 0 1 1 4.2 2.4L7.7 18.3a2.4 2.4 0 0 1-2.1 1.2Zm12.8 0a2.4 2.4 0 0 1-2.1-1.2l-3.6-6.2a2.4 2.4 0 0 1 4.2-2.4l3.6 6.2a2.4 2.4 0 0 1-2.1 3.6Z" />
                 </svg>
                 <span>Google Ads</span>
-              </div>
+              </a>
 
-              <div className="flex items-center gap-2 lg:border-l lg:border-[#DFDBE9] lg:px-6 text-[14.5px] font-bold text-brand-heading">
+              <a
+                href="https://www.meta.com/business/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 lg:border-l lg:border-[#DFDBE9] lg:px-6 text-[14.5px] font-bold text-brand-heading transition-colors hover:text-brand-primary"
+              >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" className="h-5 w-5" aria-hidden="true">
                   <path d="M7.5 16.5c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5c2.2 0 3.7 1.8 4.5 3.6.8-1.8 2.3-3.6 4.5-3.6 2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5c-2.3 0-3.8-1.9-4.5-3.8-.7 1.9-2.2 3.8-4.5 3.8z" />
                 </svg>
                 <span>Meta</span>
-              </div>
+              </a>
 
-              <div className="flex items-center gap-2 lg:border-l lg:border-[#DFDBE9] lg:px-6 text-[14.5px] font-bold text-brand-heading">
-                <span className="inline-flex h-5 w-7 items-center justify-center rounded-[5px] bg-brand-heading text-white">
+              <a
+                href="https://www.youtube.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-2 lg:border-l lg:border-[#DFDBE9] lg:px-6 text-[14.5px] font-bold text-brand-heading transition-colors hover:text-brand-primary"
+              >
+                <span className="inline-flex h-5 w-7 items-center justify-center rounded-[5px] bg-brand-heading text-white transition-colors group-hover:bg-brand-primary">
                   <Play className="h-2.5 w-2.5 fill-white ml-0.5" />
                 </span>
                 <span className="tracking-tight">YouTube</span>
-              </div>
+              </a>
 
-              <div className="flex items-center gap-2 lg:border-l lg:border-[#DFDBE9] lg:px-6 text-[14.5px] font-bold text-brand-heading">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 lg:border-l lg:border-[#DFDBE9] lg:px-6 text-[14.5px] font-bold text-brand-heading transition-colors hover:text-brand-primary"
+              >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-[18px] w-[18px]" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
                   <circle cx="12" cy="12" r="4" />
                   <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
                 </svg>
                 <span>Instagram</span>
-              </div>
+              </a>
 
-              <div className="flex items-center gap-0.5 lg:border-l lg:border-[#DFDBE9] lg:pl-6 text-[15px] font-extrabold text-brand-heading">
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-0.5 lg:border-l lg:border-[#DFDBE9] lg:pl-6 text-[15px] font-extrabold text-brand-heading transition-colors hover:text-brand-primary"
+              >
                 <span>Linked</span>
-                <span className="inline-flex h-[18px] w-[18px] items-center justify-center rounded-[3px] bg-brand-heading text-[11px] font-bold text-white">
+                <span className="inline-flex h-[18px] w-[18px] items-center justify-center rounded-[3px] bg-brand-heading text-[11px] font-bold text-white transition-colors group-hover:bg-brand-primary">
                   in
                 </span>
-              </div>
+              </a>
             </div>
           </div>
         </div>
